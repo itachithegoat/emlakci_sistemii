@@ -101,6 +101,7 @@ namespace emlakci_sistemi
             if (dgvEvler.Columns["Unvan"] != null) dgvEvler.Columns["Unvan"].FillWeight = 200;
             if (dgvEvler.Columns["OtaqSayi"] != null) dgvEvler.Columns["OtaqSayi"].FillWeight = 55;
             if (dgvEvler.Columns["Sahe"] != null) dgvEvler.Columns["Sahe"].FillWeight = 70;
+            if (dgvEvler.Columns["Qiymet"] != null) dgvEvler.Columns["Qiymet"].DefaultCellStyle.Format = "N0";
         }
 
         private void dgvEvler_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)

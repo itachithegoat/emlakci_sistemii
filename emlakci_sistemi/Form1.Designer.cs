@@ -43,6 +43,7 @@
             dugme.ForeColor = Color.White;
             dugme.FlatStyle = FlatStyle.Flat;
             dugme.FlatAppearance.BorderSize = 0;
+            dugme.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
             dugme.TextAlign = ContentAlignment.MiddleLeft;
             dugme.Padding = new Padding(14, 0, 0, 0);
             dugme.Cursor = Cursors.Hand;
@@ -63,12 +64,13 @@
             txtMaxQiymet = new TextBox();
             btnAxtar = new Button();
             btnTemizle = new Button();
-            btnYeniEv = MenyuDugmesi("Yeni ev");
-            btnRedakte = MenyuDugmesi("Redaktə et");
-            btnSil = MenyuDugmesi("Sil");
-            btnSat = MenyuDugmesi("Evi sat");
-            btnTarixce = MenyuDugmesi("Satış tarixçəsi");
-            btnIpoteka = MenyuDugmesi("İpoteka");
+            btnYeniEv = MenyuDugmesi("➕  Yeni ev");
+            btnRedakte = MenyuDugmesi("✏  Redaktə et");
+            btnSil = MenyuDugmesi("🗑  Sil");
+            btnSat = MenyuDugmesi("🏠  Evi sat");
+            btnTarixce = MenyuDugmesi("📋  Satış tarixçəsi");
+            btnIpoteka = MenyuDugmesi("💰  İpoteka");
+            btnSil.BackColor = Color.FromArgb(185, 28, 28);
             lblCemEv = new Label();
             lblSatisaEv = new Label();
             lblSatilanEv = new Label();
@@ -97,15 +99,17 @@
             pnlCards.SizeChanged += pnlCards_SizeChanged;
             Label[] basliqlar = { new Label { Text = "Bütün evlər" }, new Label { Text = "Satışda" }, new Label { Text = "Satılıb" }, new Label { Text = "Ümumi komissiya" } };
             Label[] deyerler = { lblCemEv, lblSatisaEv, lblSatilanEv, lblKomissiya };
+            Color[] rengler = { Color.FromArgb(37, 99, 235), Color.FromArgb(21, 128, 61), Color.FromArgb(185, 28, 28), Color.FromArgb(180, 83, 9) };
             for (int i = 0; i < 4; i++)
             {
                 Panel kart = new Panel { Width = 226, Height = 96, BackColor = Color.White, Margin = new Padding(0, 0, i == 3 ? 0 : 12, 0), Padding = new Padding(15, 10, 10, 8) };
+                kart.BackColor = rengler[i];
                 basliqlar[i].Dock = DockStyle.Top;
                 basliqlar[i].Height = 28;
-                basliqlar[i].ForeColor = Color.FromArgb(71, 85, 105);
+                basliqlar[i].ForeColor = Color.White;
                 deyerler[i].Dock = DockStyle.Fill;
                 deyerler[i].Font = new Font("Segoe UI", 17, FontStyle.Bold);
-                deyerler[i].ForeColor = Color.FromArgb(15, 23, 42);
+                deyerler[i].ForeColor = Color.White;
                 kart.Controls.Add(deyerler[i]);
                 kart.Controls.Add(basliqlar[i]);
                 pnlCards.Controls.Add(kart);
